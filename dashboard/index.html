@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Radar — token launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<main id="board" tabindex="-1" aria-busy="true">
+  <div class="shell">
+    <header class="top">
+      <div class="brand"><span class="mark" aria-hidden="true"></span><span class="brand-name">Pulse Radar</span></div>
+      <div class="top-meta">
+        <span id="meta-snapshot">Snapshot —</span>
+        <span id="meta-source">DefiLlama protocol index</span>
+        <span id="meta-model">pulse-2 model</span>
+      </div>
+    </header>
+
+    <section class="lede">
+      <div>
+        <h1 id="lede-title">Protocols with no token yet, ranked by implied value</h1>
+        <p id="lede-text">The watchlist is the floor: every protocol with at least $50M of TVL and no token on record. The early radar adds the pre-token protocols below that floor. Implied value is this radar&rsquo;s own estimate, never a price and never a promise of a launch.</p>
+      </div>
+      <div class="facts" id="facts">
+        <div class="fact"><span>Watchlist covered</span><b id="fact-watchlist">—</b></div>
+        <div class="fact"><span>Pre-token rows scored</span><b id="fact-board">—</b></div>
+        <div class="fact"><span>Early rows below the floor</span><b id="fact-early">—</b></div>
+        <div class="fact"><span>Live-token protocols set aside</span><b id="fact-live">—</b></div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="field">
+        <label for="q">Search</label>
+        <input type="search" id="q" placeholder="Search name, category or chain" aria-label="Search the board">
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" aria-label="Filter by category"></select>
+      </div>
+      <div class="field">
+        <label for="chain">Chain</label>
+        <select id="chain" aria-label="Filter by chain"></select>
+      </div>
+      <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort" aria-label="Sort the board">
+          <option value="implied">Implied value</option>
+          <option value="tvl">TVL</option>
+          <option value="growth">7-day growth</option>
+          <option value="age">Age with no token</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="sub">Token status</span>
+        <div class="tabs" role="group" aria-label="Token status">
+          <button type="button" id="tab-pre" aria-pressed="true">Pre-token</button>
+          <button type="button" id="tab-live" aria-pressed="false">Live token</button>
+        </div>
+      </div>
+      <span class="count" id="count">— rows shown</span>
+    </div>
+
+    <div class="panel" id="table-panel">
+      <div class="table-wrap">
+        <table id="board-table">
+          <caption class="sub" id="table-caption">Pre-token protocols, strongest implied value first. Select a row for its model breakdown and farm plan.</caption>
+          <thead id="board-head"></thead>
+          <tbody id="board-body"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" hidden>
+        <h2>No protocol matches that filter</h2>
+        <p>Clear the search or pick another category or chain to see the board again.</p>
+        <button class="button primary" type="button" id="clear-filters">Clear filters</button>
+      </div>
+    </div>
+
+    <section class="panel model" id="model-panel">
+      <h2>How implied value is computed</h2>
+      <p class="sub">One function scores every row, from the snapshot&rsquo;s own figures. No protocol name is special-cased, and no row is hand-picked.</p>
+      <div class="formula" id="formula"></div>
+      <p class="sub" id="model-note"></p>
+      <div class="sandbox">
+        <h3>Model sandbox — move the constants, watch the board move</h3>
+        <p class="sub">The sandbox re-scores the page only. The submitted board is always scored at the constants above; changing a slider never changes board.json.</p>
+        <div class="sliders">
+          <label>Base multiple <output id="out-base">0.30</output>
+            <input type="range" id="sb-base" min="0.10" max="0.50" step="0.01" value="0.30" aria-label="Base multiple">
+          </label>
+          <label>Growth weight <output id="out-growth">0.60</output>
+            <input type="range" id="sb-growth" min="0" max="1" step="0.05" value="0.60" aria-label="Growth weight">
+          </label>
+        </div>
+        <div class="sandbox-actions">
+          <span class="badge" id="sandbox-badge" hidden>Sandbox active — showing re-scored values, not the submitted board</span>
+          <button class="button" type="button" id="sandbox-reset">Reset to submitted model</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel notes">
+      <h2>How to read this board</h2>
+      <ul>
+        <li><b>Implied value</b> is what a token could be worth if the protocol&rsquo;s record stayed as it is. It is the radar&rsquo;s own claim, not a market price.</li>
+        <li><b>No token</b> means the protocol&rsquo;s DefiLlama record carries no token. That record is not proof: a protocol on this board may still have a token its record does not carry.</li>
+        <li><b>Farm plan</b> steps are derived from the protocol&rsquo;s category, chains, TVL and age. Each step states what it costs and how long it takes.</li>
+        <li><b>Live token</b> protocols already trade. Their market cap is a fact, so they sit apart from the ranking instead of inside it.</li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <p>Pulse Radar ranks pre-token protocols from a frozen DefiLlama snapshot. Nothing on this page fetches the network: every figure it shows is in the data file beside it. This is research, not investment advice, and no row predicts whether or when a token is issued.</p>
+    </footer>
+  </div>
+  <dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
